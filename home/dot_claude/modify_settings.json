@@ -1,14 +1,10 @@
-#!/bin/sh
-# modify_settings.json
-# ~/.claude/settings.json 用 modify スクリプト。
-# Orca / Claude Code が自動追記する `hooks` は実態を温存し、
-# `permissions` / `enabledPlugins` / `extraKnownMarketplaces` / `env` だけ
-# chezmoi 管理値を強制する。stdin=現状の target、stdout=適用内容。
-set -u
-managed=$(mktemp)
-actual=$(mktemp)
-trap 'rm -f "$managed" "$actual"' EXIT INT TERM
-cat >"$managed" <<'MANAGED_EOF'
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  ~/.claude/settings.json 用 modify テンプレート（Windows でも動くよう shell/jq 非依存）。
+  Orca / Claude Code が自動追記する `hooks` などは実態を温存し、
+  $managed のトップレベルキーを chezmoi 管理値で deep merge 上書きする。
+*/ -}}
+{{- $managed := `
 {
   "permissions": {
     "allow": [
@@ -74,10 +70,10 @@ cat >"$managed" <<'MANAGED_EOF'
     "DISABLE_AUTOUPDATER": "1"
   }
 }
-MANAGED_EOF
-cat >"$actual"
-if ! jq -e . "$actual" >/dev/null 2>&1; then
-  cat "$managed"
-  exit 0
-fi
-jq -s '.[0] * {permissions: .[1].permissions, enabledPlugins: .[1].enabledPlugins, extraKnownMarketplaces: .[1].extraKnownMarketplaces, env: .[1].env}' "$actual" "$managed"
+` | fromJson -}}
+{{- $actual := dict -}}
+{{- if trim .chezmoi.stdin -}}
+{{-   $actual = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- /* jq の `*` 相当の deep merge。注意: mergo の仕様で false/""/空配列は上書きされない */ -}}
+{{ mergeOverwrite $actual $managed | toPrettyJson | trim }}
