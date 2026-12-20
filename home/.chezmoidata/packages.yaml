@@ -93,7 +93,6 @@ packages:
         - Google.JapaneseIME
         - Adobe.Acrobat.Reader.64-bit
         - Starship.Starship
-        - Oracle.JDK.17
         - Google.Chrome.EXE # EXEインストーラ版 (Google.Chrome はMSI版)。どちらも有効なID
         - chrisant996.Clink
         - Microsoft.VisualStudio.2022.BuildTools
@@ -166,7 +165,7 @@ packages:
         - Ubisoft.Connect
         - Yamaha.SteinbergUSBDriver
         - EmoteInteractive.RemoteMouse
-        - Apache.OpenOffice
+        - TheDocumentFoundation.LibreOffice
         - c-egg.tenhou
         - Mojang.MinecraftLauncher
         - EpicGames.EpicGamesLauncher
