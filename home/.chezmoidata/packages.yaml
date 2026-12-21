@@ -42,8 +42,6 @@ packages:
         - chatgpt
         - claude
         - codex
-        - cursor
-        - cursor-cli
         - dockdoor
         - font-hack-nerd-font
         - font-jetbrains-mono-nerd-font
@@ -52,6 +50,8 @@ packages:
         - gitify
         - google-chrome
         - google-japanese-ime
+        - grok-build
+        - grok-build-app
         - harry0703/tap/mangodisk
         - logi-options+
         - notion
