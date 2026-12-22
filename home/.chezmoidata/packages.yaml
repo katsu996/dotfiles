@@ -43,6 +43,7 @@ packages:
         - claude
         - codex
         - dockdoor
+        - fgomsan/tap/multiscreendock
         - font-hack-nerd-font
         - font-jetbrains-mono-nerd-font
         - ghostty

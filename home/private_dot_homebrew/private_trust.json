@@ -1,5 +1,6 @@
 {
   "trustedcasks": [
+    "fgomsan/tap/multiscreendock",
     "harry0703/tap/mangodisk",
     "sanyam-g/switch/switch",
     "stablyai/orca/orca"
